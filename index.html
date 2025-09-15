@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    * {
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .background {
+      height: 100vh;
+      background-image: url('palacio-nacional-de-mafra-gb158f5c31_1920.jpg');
+      background-position: center;
+      background-size: 100% 100%;
+      opacity: 0.7;
+
+
+    }
+
+    .heading_block {
+      height: auto;
+      width: 30%;
+      border: 5px solid gold;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-align: center;
+      color: white;
+      position: relative;
+      top: 50px;
+    }
+
+    .main_section {
+      height: 40px;
+      width: 300px;
+      border: 3px solid white;
+      position: relative;
+      top: 150px;
+      left: 100px;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wrapper {
+      height: auto;
+      width: 90%;
+      border: 5px solid black;
+      position: relative;
+      top: 100px;
+      padding: 30px;
+      display: flex;
+      justify-content: space-evenly;
+    }
+
+    .left_side {
+      height: 450px;
+      width: 600px;
+      border: 5px solid gold;
+
+    }
+
+    .right_side {
+      height: 450px;
+      width: 600px;
+      border: 5px solid gold;
+      background-color: black;
+      color: white;
+      font-size: 30px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .input_fields {
+      height: 35px;
+      width: 50%;
+      position: relative;
+      left: -50px;
+      background-color: black;
+      border: 1px solid gold;
+      color: white;
+      text-align: center;
+    }
+
+    ::placeholder {
+      color: white;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .addbutton {
+      height: 35px;
+      width: 20%;
+      background-color: gold;
+      color: black;
+      font-weight: bold;
+      text-align: center;
+      border: 1px solid black;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .addbutton:hover {
+      background-color: goldenrod;
+      transition: 0.6s;
+    }
+
+    .message_box {
+      height: 80px;
+      width: 80%;
+      background-color: black;
+      border: 2px solid gold;
+      position: relative;
+      left: -20px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background">
+    <center>
+      <div class="heading_block">
+        Library Management System
+      </div>
+
+      <div class="wrapper">
+        <div class="left_side">
+
+          <br>
+          <br>
+          <br>
+          <input type="text" name="addbook" placeholder="Add Book" id="addbook" class="input_fields"><span><button
+              id="addbtn" class="addbutton">Add book</button></span>
+          <br>
+          <br>
+          <input type="text" name="Chkavailabelity" placeholder="Check Availabelity" id="checkavailabelity"
+            class="input_fields"><span><button id="chkavalbbtn" class="addbutton">Check availabelity</button></span>
+          <br>
+          <br>
+          <input type="text" name="deletebook" placeholder="Delete Book" id="deletebook"
+            class="input_fields"><span><button id="deletebtn" class="addbutton">Delete book</button></span>
+          <br>
+          <br>
+          <input type="text" name="issuebook" placeholder="Issue Book" id="issuebook" class="input_fields"><span><button
+              id="issuebtn" class="addbutton">Issue book</button></span>
+          <br>
+          <br>
+          <input type="text" name="returnbook" placeholder="Return Book" id="returnbook"
+            class="input_fields"><span><button id="returnbtn" class="addbutton">Return book</button></span>
+
+          <br>
+          <br>
+          <div class="message_box">
+            <h2 id="message"></h2>
+          </div>
+
+        </div>
+        <div class="right_side" id="viewbooks">
+
+        </div>
+      </div>
+    </center>
+
+  </div>
+
+
+  <script>
+    /*adding book*/
+    document.getElementById('addbtn').onclick = addbooks;
+    let bookname = [];
+
+    function addbooks() {
+
+
+      let getbookname = document.getElementById('addbook').value;
+      if (getbookname.length < 1) {
+        document.getElementById('message').innerHTML = 'Please Enter Book Name';
+        document.getElementById('message').style.color = "red";
+      } else {
+        bookname.push(getbookname);
+        document.getElementById('message').innerHTML = 'Book added successfully';
+        document.getElementById('viewbooks').innerHTML = `<table style="border-bottom:1px solid gold"><td>${bookname}</td></table>`;
+        document.getElementById('addbook').value = "";
+        function clearbox() {
+          document.getElementById('viewbooks').innerHTML = "";
+        }
+        setTimeout(clearbox, 3000);
+      }
+    }
+    /*Checking availabelity of books*/
+    document.getElementById('chkavalbbtn').onclick = chekavailabelity;
+    function chekavailabelity() {
+      let gettingdata = document.getElementById('checkavailabelity').value;
+      if (bookname.includes(gettingdata)) {
+        document.getElementById('message').innerHTML = 'Book is available';
+      } else {
+        document.getElementById('message').innerHTML = 'Book is not available';
+      }
+      document.getElementById('checkavailabelity').value = "";
+    }
+    /*Deleting books*/
+    document.getElementById('deletebtn').onclick = deletebooks;
+    function deletebooks() {
+      let getdeletedata = document.getElementById('deletebook').value;
+      if (bookname.includes(getdeletedata)) {
+        let getindex = bookname.indexOf(getdeletedata);
+        delete bookname[getindex];
+        document.getElementById('message').innerHTML = 'Book is deleted';
+        document.getElementById('viewbooks').innerHTML = "available books are " + bookname;
+      } else {
+        document.getElementById('message').innerHTML = 'Book is already deleted';
+      }
+      document.getElementById('deletebook').value = "";
+    }
+    /*issue book*/
+    document.getElementById('issuebtn').onclick = bookissueing;
+    function bookissueing() {
+      let issuedbook = document.getElementById('issuebook').value;
+      if (bookname.includes(issuedbook)) {
+        let issuedbookindex = bookname.indexOf(issuedbook);
+        delete bookname[issuedbookindex];
+        document.getElementById('message').innerHTML = 'book has been issued';
+      } else {
+        document.getElementById('message').innerHTML = ' book is currently not available ';
+      }
+      document.getElementById('issuebook').value = "";
+    }
+    /*return book*/
+    document.getElementById('returnbtn').onclick = returningbook;
+    function returningbook() {
+      let returnedbook = document.getElementById('returnbook').value;
+      bookname.push(returnedbook);
+      document.getElementById('message').innerHTML = ' book returned successfully';
+      document.getElementById('returnbook').value = "";
+
+    }
+
+
+
+  </script>
+</body>
+
+</html>
